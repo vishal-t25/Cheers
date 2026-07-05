@@ -335,13 +335,15 @@ class _TripCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Row(
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       _Chip(
                         icon: Icons.place_outlined,
                         label: trip.city,
                       ),
-                      const SizedBox(width: 8),
                       _Chip(
                         icon: trip.mode == TripMode.group
                             ? Icons.groups_2_rounded
@@ -350,7 +352,6 @@ class _TripCard extends StatelessWidget {
                             ? '${trip.memberCount} together'
                             : 'Solo',
                       ),
-                      const Spacer(),
                       if (trip.mode == TripMode.group &&
                           (trip.joinCode?.isNotEmpty ?? false))
                         _JoinCodeChip(trip: trip),
@@ -435,7 +436,7 @@ class _JoinCodeChip extends StatelessWidget {
                 fontSize: 12,
                 fontWeight: FontWeight.w800,
                 color: AppColors.textPrimary,
-                letterSpacing: 1.4,
+                letterSpacing: 1.2,
                 fontFeatures: [FontFeature.tabularFigures()],
               ),
             ),
@@ -463,11 +464,13 @@ class _Chip extends StatelessWidget {
         children: [
           Icon(icon, size: 14, color: AppColors.textPrimary),
           const SizedBox(width: 6),
-          Text(label,
-              style: const TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textPrimary)),
+          Text(
+            label,
+            style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimary),
+          ),
         ],
       ),
     );
